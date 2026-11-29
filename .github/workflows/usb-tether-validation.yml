@@ -1,0 +1,21 @@
+name: USB tether feasibility checks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'experiments/usb-wifi-tether/**'
+      - '.github/workflows/usb-tether-validation.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check experiment documentation and disclaimers
+        shell: bash
+        run: |
+          set -eu
+          test -s experiments/usb-wifi-tether/README.md
+          grep -q 'NOT a functioning tethering app' experiments/usb-wifi-tether/README.md
+          grep -q 'Apple Silicon' experiments/usb-wifi-tether/README.md
+          grep -q 'turned off' experiments/usb-wifi-tether/README.md
+          echo 'Documentation checks passed. No functional tethering binary has been compiled.'
